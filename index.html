@@ -7,6 +7,37 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== Biggan Bhaiya ===== */
+    .bv { padding: 28px; }
+    .bv-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .bv-ic { width: 64px; height: 64px; border-radius: 20px; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 10px 28px var(--glow); flex: none; }
+    .bv-text { flex: 1; min-width: 200px; }
+    .bv-text h3 { font-size: 22px; font-weight: 800; }
+    .bv-text p { color: var(--muted); font-size: 14px; }
+    .bv-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bv-frame { margin-top: 22px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+    .bv-frame[hidden] { display: none; }
+    .bv-frame iframe { width: 100%; height: 560px; border: 0; display: block; background: var(--card-solid); }
+    @media (max-width: 600px) { .bv { padding: 18px; } .bv-btns, .bv-btns .btn { width: 100%; } .bv-frame iframe { height: 460px; } }
+
+    /* ===== Committee (new look) ===== */
+    .committee { gap: 24px; }
+    .member { padding: 0 20px 26px; }
+    .member-banner { height: 88px; margin: 0 -20px; background: var(--grad); opacity: .9; position: relative; z-index: 0 !important; }
+    .member-banner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 50%); }
+    .avatar-wrap { position: relative; width: 108px; height: 108px; margin: -54px auto 14px; }
+    .avatar { width: 108px; height: 108px; margin: 0; font-size: 36px; overflow: visible; border: 4px solid var(--card-solid); }
+    .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .avatar::after { inset: -9px; }
+    .cam { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--card-solid); color: var(--primary); border: 1px solid var(--border); display: grid; place-items: center; cursor: pointer; font-size: 13px; box-shadow: var(--shadow); transition: all .25s; z-index: 3; }
+    .cam:hover { background: var(--primary); color: #fff; transform: scale(1.12); }
+    .cam.rm { right: auto; left: -2px; color: var(--accent); }
+    .cam.rm:hover { background: var(--accent); }
+    .member h4 { font-size: 17px; }
+    .member.lead { border-color: var(--primary); box-shadow: 0 20px 50px var(--glow); }
+    .member.lead .role { background: var(--grad); color: #fff; }
+  </style>
 </head>
 <body>
 
@@ -40,7 +71,7 @@
     <a href="performance.html" onclick="toggleMobileMenu()">Performance &amp; Awards</a>
   </nav>
 
-  <!-- HERO: club name + motto (original style) -->
+  <!-- HERO -->
   <section class="hero-fullscreen" id="top">
     <div class="hero-content">
       <h2>Karotoya Collectorate Adarsha Siksha Niketan</h2>
@@ -101,6 +132,31 @@
         <div class="mini-timer glass">
           <div class="mini-ring"><div>1:42<small>Hours today</small></div></div>
           <div class="mini-subs"><span>📐 Math</span><span>⚗️ Chemistry</span><span>🧬 Biology</span><span>📖 English</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIGGAN BHAIYA -->
+    <section class="block" id="bigganvaiya">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><i class="fas fa-flask"></i> Special</span>
+        <h2>বিজ্ঞান <span class="grad-text">ভাইয়া</span></h2>
+        <p>Our science learning companion</p>
+      </div>
+      <div class="bv glass reveal">
+        <div class="bv-top">
+          <div class="bv-ic"><i class="fas fa-lightbulb"></i></div>
+          <div class="bv-text">
+            <h3>বিজ্ঞান ভাইয়া</h3>
+            <p>Learn science the easy way. Click the button to open it.</p>
+          </div>
+          <div class="bv-btns">
+            <a class="btn btn-primary" href="https://ahanaft059-coder.github.io/bigganvaiya/" target="_blank" rel="noopener">Open <i class="fas fa-arrow-up-right-from-square"></i></a>
+            <button class="btn btn-ghost" id="bvToggle" onclick="toggleBV()"><i class="fas fa-eye"></i> Preview</button>
+          </div>
+        </div>
+        <div class="bv-frame" id="bvFrame" hidden>
+          <iframe id="bvIframe" title="বিজ্ঞান ভাইয়া" loading="lazy"></iframe>
         </div>
       </div>
     </section>
@@ -189,41 +245,45 @@
   <script src="app.js"></script>
   <script>
     /* ===== EDIT YOUR CLUB DATA HERE ===== */
+    var BV_URL = 'https://ahanaft059-coder.github.io/bigganvaiya/';
+
     var CLUB = {
       members: 45,
       awards: 12,
 
       // newest first
       notices: [
-    { date: '2026-11-11', tag: 'Today', text: 'Opening Ceremony and Science Quiz Competition today at 11:00 am!' },
-    { date: '2026-11-09', tag: 'Postponed', text: 'Due to unavoidable reasons, the Science Quiz Competition (scheduled for 9 November) has been postponed by 2 days to 11 November, 11:00 am.' },
-    { date: '2026-11-01', tag: 'Registration', text: 'Registration for the Science Quiz Competition starts today!' },
-    { date: '2026-10-15', tag: 'Contest', text: 'Meme Contest has officially started. Show your creativity!' },
-    { date: '2026-09-20', tag: 'Most important', text: 'Our first workshop will be held in school hall room with our committee and members.' },
-    { date: '2026-09-15', tag: 'Important', text: 'Member recruitment is now open! All interested members are requested to register their name.' },
-    { date: '2026-09-14', tag: 'First Seminar', text: 'Our introductory seminar will be held at 2:30 pm.' },
-    { date: '2026-09-10', tag: 'General', text: 'Member recruitment starts from class.' }
-  ],
+        { date: '2026-11-11', tag: 'Today', text: 'Opening Ceremony and Science Quiz Competition today at 11:00 am!' },
+        { date: '2026-11-09', tag: 'Postponed', text: 'Due to unavoidable reasons, the Science Quiz Competition (scheduled for 9 November) has been postponed by 2 days to 11 November, 11:00 am.' },
+        { date: '2026-11-01', tag: 'Registration', text: 'Registration for the Science Quiz Competition starts today!' },
+        { date: '2026-10-15', tag: 'Contest', text: 'Meme Contest has officially started. Show your creativity!' },
+        { date: '2026-09-20', tag: 'Most important', text: 'Our first workshop will be held in school hall room with our committee and members.' },
+        { date: '2026-09-15', tag: 'Important', text: 'Member recruitment is now open! All interested members are requested to register their name.' },
+        { date: '2026-09-14', tag: 'First Seminar', text: 'Our introductory seminar will be held at 2:30 pm.' },
+        { date: '2026-09-10', tag: 'General', text: 'Member recruitment starts from class.' }
+      ],
 
       events: [
-    { date: '2026-09-14', short: 'Seminar', title: 'Introductory Seminar', desc: 'Our introductory seminar at 2:30 pm.' },
-    { date: '2026-09-20', short: 'Workshop', title: 'First Workshop', desc: 'Held in the school hall room with committee and members.' },
-    { date: '2026-10-15', short: 'Meme', title: 'Meme Contest', desc: 'Showcase your creativity and fun side in our official meme contest.' },
-    { date: '2026-11-01', short: 'Reg.', title: 'Quiz Registration Opens', desc: 'Registration for the Science Quiz Competition starts today.' },
-    { date: '2026-11-11', short: 'Opening', title: 'Opening Ceremony & Science Quiz Competition', desc: '11:00 am. Originally planned for 9 November, postponed by 2 days due to unavoidable reasons.' }
-  ],
+        { date: '2026-09-14', short: 'Seminar', title: 'Introductory Seminar', desc: 'Our introductory seminar at 2:30 pm.' },
+        { date: '2026-09-20', short: 'Workshop', title: 'First Workshop', desc: 'Held in the school hall room with committee and members.' },
+        { date: '2026-10-15', short: 'Meme', title: 'Meme Contest', desc: 'Showcase your creativity and fun side in our official meme contest.' },
+        { date: '2026-11-01', short: 'Reg.', title: 'Quiz Registration Opens', desc: 'Registration for the Science Quiz Competition starts today.' },
+        { date: '2026-11-11', short: 'Opening', title: 'Opening Ceremony & Science Quiz Competition', desc: '11:00 am. Originally planned for 9 November, postponed by 2 days due to unavoidable reasons.' }
+      ],
 
-        committee: [
-    { name: 'Abdullah Al Saud', role: 'President', icon: 'user-tie', desc: 'Leading overall club operations and research initiatives.' },
-    { name: 'Ahanaf Abid Omlan', role: 'Secretary', icon: 'pen-nib', desc: 'Keeping records and official club documents.' },
-    { name: 'Rafiul Islam', role: 'Assistant Secretary', icon: 'user-pen', desc: 'Supporting the secretary in all club paperwork.' },
-    { name: 'Raisa', role: 'Joint Secretary', icon: 'users-gear', desc: 'Coordinating between the secretary and members.' },
-    { name: 'Efty', role: 'Communication Head', icon: 'bullhorn', desc: 'Handling announcements and outreach.' },
-    { name: 'Jannatul Tajri Maliha', role: 'Coordinator', icon: 'list-check', desc: 'Organizing events, workshops and activities.' },
-    { name: 'Ratul Islam (Lam)', role: 'Treasurer', icon: 'coins', desc: 'Managing the club budget and funds.' },
-    { name: 'Hridhi', role: 'Science Secretary', icon: 'atom', desc: 'Leading experiments and science projects.' }
-  ]
-};
+      // photo: '' = no permanent photo. For a permanent photo visible to everyone,
+      // upload the image to an "images" folder and write e.g. photo: 'images/saud.jpg'
+      committee: [
+        { name: 'Abdullah Al Saud', role: 'President', icon: 'user-tie', photo: '', desc: 'Leading overall club operations and research initiatives.' },
+        { name: 'Ahanaf Abid Omlan', role: 'Secretary', icon: 'pen-nib', photo: '', desc: 'Keeping records and official club documents.' },
+        { name: 'Rafiul Islam', role: 'Assistant Secretary', icon: 'user-pen', photo: '', desc: 'Supporting the secretary in all club paperwork.' },
+        { name: 'Raisa', role: 'Joint Secretary', icon: 'users-gear', photo: '', desc: 'Coordinating between the secretary and members.' },
+        { name: 'Efty', role: 'Communication Head', icon: 'bullhorn', photo: '', desc: 'Handling announcements and outreach.' },
+        { name: 'Jannatul Tajri Maliha', role: 'Coordinator', icon: 'list-check', photo: '', desc: 'Organizing events, workshops and activities.' },
+        { name: 'Ratul Islam (Lam)', role: 'Treasurer', icon: 'coins', photo: '', desc: 'Managing the club budget and funds.' },
+        { name: 'Hridhi', role: 'Science Secretary', icon: 'atom', photo: '', desc: 'Leading experiments and science projects.' }
+      ]
+    };
     /* ==================================== */
 
     var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -267,15 +327,72 @@
       document.getElementById('tickerMove').innerHTML = items + items;
     }
 
+    /* ===== Committee with photo upload ===== */
+    function memberPhoto(i) {
+      var saved = '';
+      try { saved = localStorage.getItem('kcasn_photo_' + i) || ''; } catch (e) {}
+      return saved || CLUB.committee[i].photo || '';
+    }
+
     function renderCommittee() {
-      document.getElementById('committeeGrid').innerHTML = CLUB.committee.map(function (m) {
-        return '<div class="member glass reveal"><div class="avatar"><i class="fas fa-' + m.icon + '"></i></div>' +
+      document.getElementById('committeeGrid').innerHTML = CLUB.committee.map(function (m, i) {
+        var p = memberPhoto(i);
+        var avatar = p ? '<img src="' + esc(p) + '" alt="' + esc(m.name) + '">' : '<i class="fas fa-' + m.icon + '"></i>';
+        return '<div class="member glass reveal' + (i === 0 ? ' lead' : '') + '">' +
+          '<div class="member-banner"></div>' +
+          '<div class="avatar-wrap"><div class="avatar">' + avatar + '</div>' +
+            '<label class="cam" title="Add / change photo"><i class="fas fa-camera"></i>' +
+            '<input type="file" accept="image/*" hidden onchange="uploadPhoto(' + i + ', this)"></label>' +
+            (p ? '<button class="cam rm" title="Remove photo" onclick="removePhoto(' + i + ')"><i class="fas fa-xmark"></i></button>' : '') +
+          '</div>' +
           '<h4>' + esc(m.name) + '</h4><span class="role">' + esc(m.role) + '</span><p>' + esc(m.desc) + '</p></div>';
       }).join('');
       document.querySelectorAll('#committeeGrid .reveal').forEach(function (el, i) {
         el.style.transitionDelay = (i % 3) * 90 + 'ms';
-        setTimeout(function () { el.classList.add('in'); }, 120 + i * 60);
+        setTimeout(function () { el.classList.add('in'); }, 60 + i * 50);
       });
+    }
+
+    function uploadPhoto(i, input) {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var s = 320, c = document.createElement('canvas');
+          c.width = c.height = s;
+          var side = Math.min(img.width, img.height);
+          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, s, s);
+          try {
+            localStorage.setItem('kcasn_photo_' + i, c.toDataURL('image/jpeg', 0.82));
+            if (window.showToast) showToast('Photo added!');
+          } catch (e) {
+            if (window.showToast) showToast('Could not save photo');
+          }
+          renderCommittee();
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function removePhoto(i) {
+      try { localStorage.removeItem('kcasn_photo_' + i); } catch (e) {}
+      renderCommittee();
+    }
+
+    /* ===== Biggan Bhaiya preview ===== */
+    function toggleBV() {
+      var fr = document.getElementById('bvFrame'), ifr = document.getElementById('bvIframe');
+      var opening = fr.hasAttribute('hidden');
+      if (opening) {
+        if (!ifr.getAttribute('src')) ifr.setAttribute('src', BV_URL);
+        fr.removeAttribute('hidden');
+      } else {
+        fr.setAttribute('hidden', '');
+      }
+      document.getElementById('bvToggle').innerHTML = opening ? '<i class="fas fa-eye-slash"></i> Hide' : '<i class="fas fa-eye"></i> Preview';
     }
 
     function renderEvents() {

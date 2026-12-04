@@ -3,30 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rules &amp; Regulations - Karotoya Collectorate Adarsha Siksha Niketan Science Club</title>
+  <title>গঠনতন্ত্র ও নিয়মাবলি - করতোয়া কালেক্টরেট আদর্শ শিক্ষা নিকেতন সায়েন্স ক্লাব</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     .rules-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 90px; display: flex; flex-direction: column; gap: 26px; }
-    .rule-card { padding: 30px; position: relative; overflow: hidden; transition: all .4s cubic-bezier(.16, 1, .3, 1); }
+    .rule-card { padding: 30px; position: relative; overflow: hidden; scroll-margin-top: 90px; transition: all .4s cubic-bezier(.16, 1, .3, 1); }
     .rule-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad); }
     .rule-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 20px 40px var(--glow); }
     .rule-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
     .rule-ic { width: 48px; height: 48px; border-radius: 14px; background: var(--glow); color: var(--primary); display: grid; place-items: center; font-size: 20px; flex: none; }
+    .rule-num { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); margin-bottom: 2px; }
     .rule-head h3 { font-size: 18px; font-weight: 800; line-height: 1.35; }
     .rule-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-    .rule-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 500; }
-    .rule-list li > i { color: var(--primary); font-size: 14px; margin-top: 5px; flex: none; }
+    .rule-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.75; font-weight: 500; }
+    .rule-list li > i { color: var(--primary); font-size: 14px; margin-top: 6px; flex: none; }
     .rule-list li strong { color: var(--text); }
+
+    /* Index chips */
+    .toc { padding: 22px; }
+    .toc h3 { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .toc h3 i { color: var(--primary); }
+    .toc-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toc-grid a { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 99px; border: 1px solid var(--border); background: var(--card-solid); transition: all .25s; }
+    .toc-grid a:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+    .toc-grid a.red:hover { border-color: #f43f5e; color: #f43f5e; }
+
+    /* Preamble + slogan */
+    .preamble { padding: 34px; text-align: center; }
+    .preamble::before { display: none; }
+    .preamble .q { font-size: 34px; color: var(--primary); opacity: .6; line-height: 1; }
+    .preamble p { font-size: 15px; line-height: 1.95; color: var(--muted); font-weight: 500; max-width: 820px; margin: 10px auto 0; }
+    .preamble p b { color: var(--text); }
+    .slogan { margin-top: 6px; padding: 18px; border-radius: 16px; background: var(--grad); color: #fff; text-align: center; font-weight: 800; font-size: 19px; }
+    .slogan small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .9; margin-bottom: 4px; }
+    .name-box { padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: rgba(127,127,127,.06); }
+    .name-box b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+    /* Committee roles */
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; margin-top: 14px; }
+    .role-box { padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--card-solid); }
+    .role-box i { color: var(--primary); font-size: 18px; margin-bottom: 8px; display: block; }
+    .role-box b { display: block; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+    .role-box span { font-size: 12.5px; color: var(--muted); line-height: 1.6; font-weight: 500; }
 
     /* Hard rules */
     .rule-card.hard { border-color: rgba(244, 63, 94, .45); }
     .rule-card.hard::before { background: linear-gradient(to bottom, #f43f5e, #fb923c); }
     .rule-card.hard:hover { border-color: #f43f5e; box-shadow: 0 20px 40px rgba(244, 63, 94, .22); }
     .rule-card.hard .rule-ic { background: rgba(244, 63, 94, .15); color: #f43f5e; }
+    .rule-card.hard .rule-num { color: #f43f5e; }
     .rule-card.hard .rule-list li > i { color: #f43f5e; }
-    .hard-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #f43f5e; background: rgba(244, 63, 94, .12); padding: 5px 12px; border-radius: 99px; margin-bottom: 8px; }
+    .hard-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #f43f5e; background: rgba(244, 63, 94, .12); padding: 5px 12px; border-radius: 99px; margin-bottom: 10px; }
     .penalty { margin-top: 24px; padding: 20px; border-radius: 18px; border: 1px dashed rgba(244, 63, 94, .5); background: rgba(244, 63, 94, .05); }
     .penalty h4 { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; gap: 9px; align-items: center; }
     .penalty h4 i { color: #f43f5e; }
@@ -41,6 +70,8 @@
       .rule-card { padding: 20px; }
       .rule-head h3 { font-size: 16px; }
       .rules-wrap { padding: 0 14px 64px; }
+      .preamble { padding: 24px 18px; }
+      .slogan { font-size: 16px; }
     }
   </style>
 </head>
@@ -78,106 +109,190 @@
 
   <section class="page-hero wrap">
     <span class="eyebrow"><i class="fas fa-scale-balanced"></i> Constitution</span>
-    <h1>Rules &amp; <span class="grad-text">Regulations</span></h1>
+    <h1>গঠনতন্ত্র ও <span class="grad-text">নিয়মাবলি</span></h1>
     <p>ক্লাবের সংবিধান, নীতিমালা এবং সুশৃঙ্খল পরিচালনার নির্দেশাবলি।</p>
   </section>
 
   <div class="rules-wrap">
 
+    <!-- সূচিপত্র -->
+    <div class="toc glass reveal">
+      <h3><i class="fas fa-list-ul"></i> সূচিপত্র</h3>
+      <div class="toc-grid">
+        <a href="#preamble">প্রস্তাবনা</a>
+        <a href="#c1">১. নাম ও স্লোগান</a>
+        <a href="#c2">২. লক্ষ্য ও উদ্দেশ্য</a>
+        <a href="#c3">৩. সদস্যপদ</a>
+        <a href="#c4">৪. সাধারণ নিয়মাবলি</a>
+        <a href="#c5">৫. কার্যনির্বাহী কমিটি</a>
+        <a href="#c6">৬. সভা ও কার্যপ্রণালী</a>
+        <a href="#c7">৭. কার্যক্রম</a>
+        <a href="#c8">৮. তহবিল</a>
+        <a href="#c9">৯. স্বীকৃতি</a>
+        <a href="#c10" class="red">১০. কঠোর নিয়মাবলি</a>
+        <a href="#c11">১১. সংশোধন</a>
+      </div>
+    </div>
+
+    <!-- প্রস্তাবনা -->
+    <div class="rule-card preamble glass reveal" id="preamble">
+      <div class="q"><i class="fas fa-quote-left"></i></div>
+      <span class="rule-num" style="margin-top:8px">প্রস্তাবনা ও ভূমিকা</span>
+      <p>বিজ্ঞান ও প্রযুক্তির আলোয় একটি আধুনিক, প্রগতিশীল এবং বিজ্ঞানমনস্ক প্রজন্ম গড়ে তোলার প্রত্যয়ে এবং শিক্ষার্থীদের তাত্ত্বিক জ্ঞানের পাশাপাশি ব্যবহারিক বিজ্ঞানে দক্ষ করে তোলার উদ্দেশ্যে <b>"করতোয়া কালেক্টরেট আদর্শ শিক্ষা নিকেতন সায়েন্স ক্লাব"</b> প্রতিষ্ঠিত হলো।</p>
+      <p>বিজ্ঞানের প্রতি কৌতূহল মেটানো এবং নিজেদের উদ্ভাবনী শক্তির সঠিক বিকাশ ঘটানোর মাধ্যম হিসেবে এই ক্লাব কাজ করবে। এই গঠনতন্ত্র বা সংবিধান ক্লাবের সকল কার্যক্রম পরিচালনার মূল পথপ্রদর্শক হিসেবে গণ্য হবে।</p>
+    </div>
+
     <!-- অধ্যায় ১ -->
-    <div class="rule-card glass reveal">
+    <div class="rule-card glass reveal" id="c1">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-user-check"></i></div>
-        <h3>অধ্যায় ১: সদস্য পদের যোগ্যতা ও শর্তাবলি</h3>
+        <div class="rule-ic"><i class="fas fa-flag"></i></div>
+        <div><span class="rule-num">অধ্যায় ১</span><h3>ক্লাবের নাম, প্রতীক ও স্লোগান</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>১.১:</strong> সদস্য হতে হলে অবশ্যই কারতোয়া কালেক্টরেট আদর্শ শিক্ষা নিকেতনের শিক্ষার্থী হতে হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.২:</strong> শিক্ষার্থীর চারিত্রিক গুণাবলি ভালো হতে হবে এবং স্কুলের সাধারণ শৃঙ্খলা কঠোরভাবে বজায় রাখতে হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৩:</strong> রেজিস্ট্রেশন বা ফরম পূরণের সময় শিক্ষার্থীকে অবশ্যই সঠিক ও সম্পূর্ণ তথ্য প্রদান করতে হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৪:</strong> ক্লাব কর্তৃপক্ষ বা উপদেষ্টামণ্ডলী কর্তৃক গৃহীত যেকোনো সিদ্ধান্ত সকল সদস্য মেনে চলতে বাধ্য থাকবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৫:</strong> কোনো সদস্য ব্যক্তিগতভাবে কোনো অন্যায় বা অপরাধ করলে তার দায়ভার বা দোষ ক্লাবের ওপর বর্তাবে না।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৬:</strong> যদি কোনো সদস্য গুরুতর অপরাধ, শৃঙ্খলাভঙ্গ বা ক্লাবের সুনাম ক্ষুণ্ন করে, তবে তদন্ত সাপেক্ষে তার সদস্যপদ বাতিল করা হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৭:</strong> ক্লাবের প্রাথমিক কার্যক্রম পরিচালনার জন্য নির্ধারিত এককালীন সদস্য ফি ৫০ টাকা প্রদান করতে হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>১.৮:</strong> প্রতিটি সাধারণ সদস্যকে ক্লাবের অফিশিয়াল গ্রুপ বা কমিউনিকেশনের সাথে নিয়মিত যুক্ত থাকতে হবে এবং নোটিশ ফলো করতে হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span style="flex:1"><strong>১.১ ক্লাবের নাম:</strong> এই ক্লাবের আনুষ্ঠানিক নাম "করতোয়া কালেক্টরেট আদর্শ শিক্ষা নিকেতন সায়েন্স ক্লাব"।
+          <span class="name-box" style="display:block;margin-top:10px"><b>Korotoya Collectorate Adarsha Siksha Niketan Science Club</b></span></span></li>
+        <li><i class="fas fa-check-circle"></i><span style="flex:1"><strong>১.২ স্লোগান:</strong> ক্লাবের মূল স্লোগান হলো—
+          <span class="slogan" style="display:block;margin-top:10px"><small>Club Slogan</small>“বিজ্ঞানের আলোয় গড়ি ভবিষ্যৎ”</span></span></li>
       </ul>
     </div>
 
     <!-- অধ্যায় ২ -->
-    <div class="rule-card glass reveal">
+    <div class="rule-card glass reveal" id="c2">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-shield-alt"></i></div>
-        <h3>অধ্যায় ২: নিয়মাবলি ও শৃঙ্খলা</h3>
+        <div class="rule-ic"><i class="fas fa-bullseye"></i></div>
+        <div><span class="rule-num">অধ্যায় ২</span><h3>লক্ষ্য ও উদ্দেশ্য</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>২.১:</strong> ক্লাবের ভেতরে বা এর ব্যানারে কোনো ধরনের রাজনৈতিক কার্যক্রম বা অপপ্রচার চালানো সম্পূর্ণ নিষিদ্ধ।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>২.২:</strong> ক্লাবে কোনো ধরনের বিশৃঙ্খলা, দলীয় কোন্দল বা সাইবার বুলিং বরদাস্ত করা হবে না; এমন অপরাধে তাৎক্ষণিক শাস্তিমূলক ব্যবস্থা নেওয়া হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>২.৩:</strong> ক্লাব কর্তৃক আয়োজিত প্রতিটি বিজ্ঞান সেমিনার, ওয়ার্কশপ বা প্রজেক্ট প্রদর্শনীতে সদস্যদের উপস্থিতি বাধ্যতামূলক।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>২.৪:</strong> পড়ালেখা বা স্কুল ফাঁকি দেওয়ার অসৎ উদ্দেশ্যে ক্লাবের কার্যক্রম বা নাম ব্যবহার করা যাবে না।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>২.৫:</strong> ক্লাবের ল্যাব বা গ্যাজেটস ব্যবহারের সময় পূর্ণ সতর্কতা অবলম্বন করতে হবে; কোনো যন্ত্রাংশের ক্ষতি সাধন করলে তার দায়ভার সংশ্লিষ্ট ব্যবহারকারীকে বহন করতে হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>২.৬:</strong> ক্লাব রুম বা ল্যাব ব্যবহারের পর যথাযথভাবে পরিষ্কার-পরিচ্ছন্ন রাখা এবং সমস্ত ইলেকট্রনিক যন্ত্রপাতি ও লাইট-ফ্যান বন্ধ করার দায়িত্ব শেষ ব্যবহারকারীর।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>২.১</strong> শিক্ষার্থীদের মাঝে বিজ্ঞান পাঠকে আরও সহজ, আনন্দদায়ক ও জনপ্রিয় করে তোলা।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>২.২</strong> জাতীয় ও আঞ্চলিক বিজ্ঞান মেলা, বিজ্ঞান অলিম্পিয়াড (গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান ইত্যাদি) এবং কুইজ প্রতিযোগিতায় শিক্ষার্থীদের অংশগ্রহণ নিশ্চিত করা।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>২.৩</strong> মুখস্থ বিদ্যার বদলে শিক্ষার্থীদের সৃজনশীলতা, মননশীলতা ও সমস্যা সমাধান করার দক্ষতা (Problem-solving skills) বৃদ্ধি করা।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>২.৪</strong> নিয়মিত বিজ্ঞানভিত্তিক ওয়ার্কশপ, সেমিনার, ডকুমেন্টারি শো এবং স্কিল ডেভেলপমেন্ট সেশনের আয়োজন করা।</span></li>
       </ul>
     </div>
 
     <!-- অধ্যায় ৩ -->
-    <div class="rule-card glass reveal">
+    <div class="rule-card glass reveal" id="c3">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-users-cog"></i></div>
-        <h3>অধ্যায় ৩: কার্যনির্বাহী কমিটি (৮ সদস্য বিশিষ্ট)</h3>
+        <div class="rule-ic"><i class="fas fa-user-check"></i></div>
+        <div><span class="rule-num">অধ্যায় ৩</span><h3>সদস্যপদ লাভ, যোগ্যতা ও শর্তাবলি</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>৩.১:</strong> ক্লাবের সার্বিক কার্যক্রম পরিচালনার জন্য ১ বছর মেয়াদী ৮ সদস্য বিশিষ্ট একটি কার্যনির্বাহী কমিটি গঠিত হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৩.২:</strong> কমিটিতে প্রধান উপদেষ্টা হিসেবে বিদ্যালয়ের সম্মানিত বিজ্ঞ শিক্ষকগণ দায়িত্ব পালন করবেন।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৩.৩:</strong> শিক্ষার্থীদের মধ্য থেকে গণতান্ত্রিক প্রক্রিয়া বা উপদেষ্টামণ্ডলীর মূল্যায়নের ভিত্তিতে ৮টি পদে দায়িত্ব বণ্টন করা হবে: প্রেসিডেন্ট (President), সেক্রেটারি (Secretary), সহকারী সেক্রেটারি (Assistant Secretary), জয়েন্ট সেক্রেটারি (Joint Secretary), কমিউনিকেশন হেড (Communication Head), কোঅর্ডিনেটর (Coordinator), ট্রেজারার (Treasurer) এবং সায়েন্স সেক্রেটারি (Science Secretary)।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৩.৪:</strong> কার্যনির্বাহী কমিটির কোনো সদস্য টানা ৩টি মিটিংয়ে বিনা নোটিশে অনুপস্থিত থাকলে কমিটি মিটিংয়ের মাধ্যমে তার পদ শূন্য ঘোষণা করতে পারবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.১ সদস্য হওয়ার যোগ্যতা:</strong> করতোয়া কালেক্টরেট আদর্শ শিক্ষা নিকেতনের যেকোনো শিক্ষার্থী ক্লাবের নিয়ম মেনে সদস্য হতে পারবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.২ শৃঙ্খলা ও আচরণ:</strong> শিক্ষার্থীর চারিত্রিক সুনাম থাকতে হবে এবং স্কুলের সাধারণ শৃঙ্খলা কঠোরভাবে মেনে চলতে হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.৩ সঠিক তথ্য প্রদান:</strong> রেজিস্ট্রেশন বা ফরম পূরণের সময় শিক্ষার্থীকে অবশ্যই নিজের নাম, শ্রেণি, রোল ও অন্যান্য তথ্য সঠিকভাবে দিতে হবে।</span></li>
+        <li><i class="fas fa-coins"></i><span><strong>৩.৪ প্রাথমিক ফি:</strong> ক্লাবের প্রাথমিক কার্যক্রম ও লজিস্টিক খরচ পরিচালনার জন্য এককালীন নির্ধারিত <strong>৫০ টাকা</strong> সদস্য ফি প্রদান করতে হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.৫ যোগাযোগ রক্ষা:</strong> প্রতিটি সাধারণ সদস্যকে ক্লাবের অফিশিয়াল গ্রুপ বা কমিউনিকেশনের সাথে নিয়মিত যুক্ত থাকতে হবে এবং সকল নোটিশ মেনে চলতে হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.৬ কর্তৃপক্ষের সিদ্ধান্ত:</strong> ক্লাব কর্তৃপক্ষ বা উপদেষ্টামণ্ডলী কর্তৃক গৃহীত যেকোনো গঠনমূলক সিদ্ধান্ত সকল সদস্য মেনে চলতে বাধ্য থাকবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৩.৭ ব্যক্তিগত দায়:</strong> কোনো সদস্য ব্যক্তিগতভাবে কোনো অন্যায় বা অপরাধ করলে তার দায়ভার বা দোষ ক্লাবের ওপর বর্তাবে না।</span></li>
+        <li><i class="fas fa-user-slash"></i><span><strong>৩.৮ সদস্যপদ বাতিল:</strong> যদি কোনো সদস্য গুরুতর অপরাধে জড়িয়ে পড়ে, শৃঙ্খলা ভঙ্গ করে বা ক্লাবের সুনাম ক্ষুণ্ন করে, তবে উপযুক্ত তদন্ত সাপেক্ষে কার্যনির্বাহী কমিটি ও উপদেষ্টামণ্ডলীর সিদ্ধান্তে তার সদস্যপদ বাতিল করা হবে।</span></li>
       </ul>
     </div>
 
     <!-- অধ্যায় ৪ -->
-    <div class="rule-card glass reveal">
+    <div class="rule-card glass reveal" id="c4">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-project-diagram"></i></div>
-        <h3>অধ্যায় ৪: কার্যক্রম ও কার্যাবলি</h3>
+        <div class="rule-ic"><i class="fas fa-shield-alt"></i></div>
+        <div><span class="rule-num">অধ্যায় ৪</span><h3>সাধারণ নিয়মাবলি ও শৃঙ্খলা</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>৪.১:</strong> প্রতি মাসে অন্তত একটি সাধারণ সভা এবং একটি বিজ্ঞানভিত্তিক কর্মশালা (Workshop) বা প্রজেক্ট প্রদর্শনী আয়োজন করা।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৪.২:</strong> জাতীয় বিজ্ঞান মেলা, বিজ্ঞান অলিম্পিয়াড (গণিত, পদার্থবিজ্ঞান, জীববিজ্ঞান) এবং কুইজ প্রতিযোগিতায় স্কুলের শিক্ষার্থীদের সক্রিয় অংশগ্রহণ নিশ্চিত করা।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৪.৩:</strong> বিজ্ঞানভিত্তিক দেওয়ালিকা প্রকাশ, মডেলিং (যেমন: স্মার্ট ভিলেজ প্রজেক্ট) এবং বিজ্ঞান ম্যাগাজিন তৈরিতে কাজ করা।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৪.৪:</strong> সদস্যদের প্রোগ্রামিং, বেসিক রোবটিক্স ও বৈজ্ঞানিক গবেষণা বিষয়ক স্কিল ডেভেলপমেন্ট সেশনের ব্যবস্থা করা।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৪.৫:</strong> প্রতিটি প্রজেক্ট বা সায়েন্স ফেয়ারের আইডিয়া জমা দেওয়ার নির্ধারিত ডেডলাইন কঠোরভাবে মেনে চলতে হবে; অকারণে ডেডলাইন মিস করলে প্রজেক্টটির অনুমোদন বাতিল হতে পারে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.১</strong> ক্লাবের ভেতরে বা এর কোনো ব্যানারে কোনো ধরনের রাজনৈতিক কার্যক্রম বা অপপ্রচার চালানো সম্পূর্ণ নিষিদ্ধ।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.২</strong> ক্লাবের ভেতর বা কার্যক্রমে কোনো ধরনের বিশৃঙ্খলা, দলীয় কোন্দল বা সাইবার বুলিং বরদাস্ত করা হবে না; এমন প্রমাণিত হলে তাৎক্ষণিক শাস্তিমূলক ব্যবস্থা নেওয়া হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.৩</strong> ক্লাব কর্তৃক আয়োজিত প্রতিটি সেমিনার, কর্মশালা বা প্রদর্শনীতে সদস্যদের উপস্থিতি অত্যন্ত উৎসাহিত ও বাঞ্ছনীয়।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.৪</strong> পড়াশোনা বা স্কুল ফাঁকি দেওয়ার অসৎ উদ্দেশ্যে ক্লাবের কার্যক্রম বা নাম ব্যবহার করা যাবে না।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.৫</strong> ক্লাবের ল্যাব, সায়েন্টিফিক গ্যাজেটস বা প্রজেক্টের যন্ত্রপাতি ব্যবহারের সময় সর্বোচ্চ সতর্কতা অবলম্বন করতে হবে। কোনো যন্ত্রাংশ নষ্ট বা ক্ষতিসাধন হলে তার দায়ভার সংশ্লিষ্ট ব্যবহারকারীকে বহন করতে হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৪.৬</strong> ক্লাব রুম বা ল্যাব ব্যবহারের পর তা পরিষ্কার-পরিচ্ছন্ন রাখা এবং কাজ শেষে সমস্ত ইলেকট্রনিক যন্ত্রপাতি, লাইট ও ফ্যান সঠিকভাবে বন্ধ করার দায়িত্ব শেষ ব্যবহারকারীর।</span></li>
       </ul>
     </div>
 
     <!-- অধ্যায় ৫ -->
-    <div class="rule-card glass reveal">
+    <div class="rule-card glass reveal" id="c5">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-wallet"></i></div>
-        <h3>অধ্যায় ৫: তহবিল ও অর্থায়ন</h3>
+        <div class="rule-ic"><i class="fas fa-users-cog"></i></div>
+        <div><span class="rule-num">অধ্যায় ৫</span><h3>কার্যনির্বাহী কমিটি (৫ সদস্য বিশিষ্ট)</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>৫.১:</strong> সদস্যদের প্রবেশ ফি, বার্ষিক চাঁদা, বিদ্যালয়ের অনুদান এবং বিজ্ঞান মেলা বা বিশেষ আয়োজনের স্পন্সরশিপের মাধ্যমে ক্লাবের তহবিল গঠিত হবে।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৫.২:</strong> কোষাধ্যক্ষ (Treasurer) ক্লাবের যাবতীয় আয়ের হিসাব স্বচ্ছতার সাথে সংরক্ষণ করবেন এবং প্রতি টার্মে প্রধান উপদেষ্টার নিকট পেশ করবেন।</span></li>
-        <li><i class="fas fa-check-circle"></i><span><strong>৫.৩:</strong> প্রধান শিক্ষক বা প্রধান উপদেষ্টার লিখিত অনুমোদন ছাড়া ক্লাবের তহবিল থেকে কোনো অর্থ খরচ বা উত্তোলন করা যাবে না।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৫.১</strong> ক্লাবের সার্বিক কার্যক্রম সুচারুভাবে পরিচালনার জন্য ১ (এক) বছর মেয়াদী ৫ সদস্য বিশিষ্ট একটি কার্যনির্বাহী কমিটি গঠিত হবে।</span></li>
+        <li><i class="fas fa-landmark"></i><span><strong>৫.২ পৃষ্ঠপোষক ও উপদেষ্টা:</strong> বিদ্যালয়ের সম্মানিত প্রধান শিক্ষক মহোদয় ক্লাবের ‘প্রধান পৃষ্ঠপোষক’ এবং বিদ্যালয়ের বিজ্ঞান বিভাগের সম্মানিত শিক্ষকবৃন্দ ‘প্রধান উপদেষ্টা’ হিসেবে দায়িত্ব পালন করবেন।</span></li>
+        <li><i class="fas fa-sitemap"></i><span style="flex:1"><strong>৫.৩ কমিটির পদসমূহ:</strong> শিক্ষার্থীদের মধ্য থেকে গণতান্ত্রিক প্রক্রিয়া বা শিক্ষকদের মূল্যায়নের ভিত্তিতে ৫টি মূল পদে দায়িত্ব বণ্টন করা হবে:
+          <span class="roles" style="display:grid">
+            <span class="role-box"><i class="fas fa-user-tie"></i><b>প্রেসিডেন্ট (President)</b><span>সার্বিক কার্যক্রমে নেতৃত্ব ও সমন্বয় করবেন।</span></span>
+            <span class="role-box"><i class="fas fa-pen-nib"></i><b>জেনারেল সেক্রেটারি (General Secretary)</b><span>দৈনন্দিন কার্যক্রম ও মিটিং পরিচালনা করবেন।</span></span>
+            <span class="role-box"><i class="fas fa-robot"></i><b>টেক লিড / রোবটিক্স (Tech Lead)</b><span>প্রজেক্ট, টেকনিক্যাল ও রোবটিক্স কাজ তদারকি করবেন।</span></span>
+            <span class="role-box"><i class="fas fa-coins"></i><b>ট্রেজারার (Treasurer)</b><span>অর্থ ও তহবিলের হিসাব রাখবেন।</span></span>
+            <span class="role-box"><i class="fas fa-calendar-check"></i><b>অর্গানাইজিং সেক্রেটারি (Organizing Secretary)</b><span>ইভেন্ট আয়োজন ও যোগাযোগ রক্ষা করবেন।</span></span>
+          </span></span></li>
+        <li><i class="fas fa-user-clock"></i><span><strong>৫.৪</strong> কার্যনির্বাহী কমিটির কোনো সদস্য টানা ৩টি মিটিংয়ে বিনা নোটিশে অনুপস্থিত থাকলে কমিটি বিশেষ সভার মাধ্যমে তার পদ শূন্য ঘোষণা করতে পারবে।</span></li>
       </ul>
     </div>
 
-    <!-- অধ্যায় ৬: কঠোর নিয়মাবলি -->
-    <div class="rule-card hard glass reveal">
+    <!-- অধ্যায় ৬ -->
+    <div class="rule-card glass reveal" id="c6">
+      <div class="rule-head">
+        <div class="rule-ic"><i class="fas fa-handshake"></i></div>
+        <div><span class="rule-num">অধ্যায় ৬</span><h3>সভা ও কার্যপ্রণালী</h3></div>
+      </div>
+      <ul class="rule-list">
+        <li><i class="fas fa-check-circle"></i><span><strong>৬.১</strong> প্রতি মাসে অন্তত একটি সাধারণ সভা এবং একটি বিজ্ঞানভিত্তিক কর্মশালা বা প্রজেক্ট প্রদর্শনী আয়োজন করা হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৬.২</strong> যেকোনো বড় ইভেন্ট, প্রতিযোগিতা বা জরুরি প্রয়োজনে কার্যনির্বাহী কমিটির বিশেষ সভা ডাকা যাবে। সভায় উপস্থিত সদস্যদের মতামতের ভিত্তিতে সিদ্ধান্ত গৃহীত হবে।</span></li>
+      </ul>
+    </div>
+
+    <!-- অধ্যায় ৭ -->
+    <div class="rule-card glass reveal" id="c7">
+      <div class="rule-head">
+        <div class="rule-ic"><i class="fas fa-project-diagram"></i></div>
+        <div><span class="rule-num">অধ্যায় ৭</span><h3>ক্লাব কার্যক্রম ও কার্যাবলি</h3></div>
+      </div>
+      <ul class="rule-list">
+        <li><i class="fas fa-check-circle"></i><span><strong>৭.১</strong> জাতীয় বিজ্ঞান মেলা, সায়েন্স অলিম্পিয়াড এবং কুইজ প্রতিযোগিতায় স্কুলের সেরা টিম তৈরি করে পাঠানো।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৭.২</strong> বিজ্ঞানভিত্তিক দেওয়ালিকা প্রকাশ, সায়েন্স ম্যাগাজিন তৈরি এবং আকর্ষণীয় মডেলিং (যেমন: স্মার্ট ভিলেজ বা পরিবেশবান্ধব প্রজেক্ট) নিয়ে কাজ করা।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৭.৩</strong> শিক্ষার্থীদের জন্য কম্পিউটার প্রোগ্রামিং, বেসিক রোবটিক্স ও সায়েন্টিফিক রিসার্চের ওপর বিশেষ প্রশিক্ষণ সেশনের ব্যবস্থা করা।</span></li>
+        <li><i class="fas fa-hourglass-half"></i><span><strong>৭.৪</strong> কোনো প্রজেক্ট বা সায়েন্স ফেয়ারের আইডিয়া জমা দেওয়ার জন্য নির্ধারিত ডেডলাইন কঠোরভাবে মেনে চলতে হবে; অযৌক্তিকভাবে ডেডলাইন মিস করলে সেই প্রজেক্টের অনুমোদন বাতিল হতে পারে।</span></li>
+      </ul>
+    </div>
+
+    <!-- অধ্যায় ৮ -->
+    <div class="rule-card glass reveal" id="c8">
+      <div class="rule-head">
+        <div class="rule-ic"><i class="fas fa-wallet"></i></div>
+        <div><span class="rule-num">অধ্যায় ৮</span><h3>তহবিল ও আর্থিক ব্যবস্থাপনা</h3></div>
+      </div>
+      <ul class="rule-list">
+        <li><i class="fas fa-check-circle"></i><span><strong>৮.১</strong> সদস্যদের প্রবেশ ফি, বার্ষিক চাঁদা, বিদ্যালয় কর্তৃপক্ষের বিশেষ অনুদান এবং সায়েন্স ফেয়ার বা ইভেন্টের বৈধ স্পন্সরশিপের মাধ্যমে ক্লাবের তহবিল গঠিত হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৮.২</strong> কোষাধ্যক্ষ ক্লাবের সমস্ত আয় ও ব্যয়ের হিসাব অত্যন্ত স্বচ্ছতার সাথে খাতায় সংরক্ষণ করবেন এবং নির্দিষ্ট সময় পর প্রধান উপদেষ্টার নিকট তা পেশ করবেন।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>৮.৩</strong> বিদ্যালয়ের প্রধান শিক্ষক বা প্রধান উপদেষ্টার লিখিত অনুমোদন ছাড়া ক্লাবের তহবিল থেকে কোনো বড় অঙ্কের অর্থ খরচ বা উত্তোলন করা যাবে না।</span></li>
+      </ul>
+    </div>
+
+    <!-- অধ্যায় ৯ -->
+    <div class="rule-card glass reveal" id="c9">
+      <div class="rule-head">
+        <div class="rule-ic"><i class="fas fa-award"></i></div>
+        <div><span class="rule-num">অধ্যায় ৯</span><h3>উৎসাহ ও স্বীকৃতি</h3></div>
+      </div>
+      <ul class="rule-list">
+        <li><i class="fas fa-medal"></i><span><strong>৯.১</strong> ক্লাবের কার্যক্রমে বিশেষ অবদান রাখা, ভালো প্রজেক্ট তৈরি করা বা প্রতিযোগিতায় বিজয়ী হওয়ার জন্য সদস্যদের বিশেষ সম্মাননা, সার্টিফিকেট বা ক্রেস্ট প্রদান করে উৎসাহিত করা হবে।</span></li>
+      </ul>
+    </div>
+
+    <!-- অধ্যায় ১০: কঠোর নিয়মাবলি -->
+    <div class="rule-card hard glass reveal" id="c10">
       <span class="hard-badge"><i class="fas fa-triangle-exclamation"></i> Zero Tolerance</span>
       <div class="rule-head">
         <div class="rule-ic"><i class="fas fa-gavel"></i></div>
-        <h3>অধ্যায় ৬: কঠোর নিয়মাবলি (Hard Rules)</h3>
+        <div><span class="rule-num">অধ্যায় ১০</span><h3>কঠোর নিয়মাবলি (Hard Rules)</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-ban"></i><span><strong>৬.১ বুলিং ও হয়রানি:</strong> র‍্যাগিং, বুলিং, সাইবার বুলিং, শারীরিক বা মানসিক নির্যাতন এবং ধর্ম, বর্ণ, লিঙ্গ বা পারিবারিক অবস্থা নিয়ে অবমাননা সম্পূর্ণ নিষিদ্ধ। গুরুতর হলে সরাসরি সদস্যপদ বাতিল হবে এবং অভিভাবক ও প্রধান শিক্ষককে জানানো হবে।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.২ নকল ও জালিয়াতি:</strong> কুইজ, অলিম্পিয়াড বা প্রতিযোগিতায় নকল করা, অন্যের প্রজেক্ট বা আইডিয়া নিজের নামে জমা দেওয়া এবং ফলাফলে কারচুপির চেষ্টা করা যাবে না। প্রমাণিত হলে ফলাফল বাতিল হবে এবং ভবিষ্যৎ প্রতিযোগিতা থেকে নিষিদ্ধ করা হবে।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৩ নিরাপত্তা:</strong> শিক্ষক বা দায়িত্বপ্রাপ্ত উপদেষ্টার তত্ত্বাবধান ছাড়া ল্যাবে কোনো রাসায়নিক, বৈদ্যুতিক, আগুন বা বিস্ফোরক-সংক্রান্ত পরীক্ষা করা নিষেধ। বিপজ্জনক পদার্থ বা যন্ত্র স্কুলে আনা যাবে না।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৪ মাদক ও অস্ত্র:</strong> ধূমপান, মাদকদ্রব্য, ধারালো বা ক্ষতিকর অস্ত্র সঙ্গে রাখা বা ক্লাবের কার্যক্রমে ব্যবহার করা সম্পূর্ণ নিষিদ্ধ। এমন ঘটনায় সরাসরি সদস্যপদ বাতিল করে অভিভাবককে জানানো হবে।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৫ ক্লাবের নাম ও অর্থ:</strong> কমিটির অনুমতি ছাড়া ক্লাবের নাম, লোগো বা ব্যানার ব্যবহার করা এবং ক্লাবের নামে চাঁদা বা অর্থ সংগ্রহ করা যাবে না।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৬ সম্পদ রক্ষা:</strong> ক্লাবের যন্ত্রপাতি, গ্যাজেট বা সম্পদ চুরি করা, ইচ্ছাকৃতভাবে নষ্ট করা বা নির্ধারিত সময়ে ফেরত না দিলে ক্ষতিপূরণ দিতে হবে এবং শাস্তিমূলক ব্যবস্থা নেওয়া হবে।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৭ ক্ষমতার অপব্যবহার:</strong> কমিটির কোনো সদস্য পদের অপব্যবহার করলে বা তহবিলে আর্থিক অনিয়ম করলে তাৎক্ষণিক পদ স্থগিত করে তদন্ত হবে। প্রমাণিত হলে পদ বাতিল করা হবে এবং আত্মসাৎকৃত অর্থ ফেরত দিতে হবে।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৮ গোপনীয়তা:</strong> কমিটির গোপন সিদ্ধান্ত বা কারো ব্যক্তিগত তথ্য ফাঁস করা এবং অনুমতি ছাড়া কারো ছবি বা ভিডিও ছড়ানো নিষিদ্ধ।</span></li>
-        <li><i class="fas fa-ban"></i><span><strong>৬.৯ গুজব ও ভুয়া তথ্য:</strong> মিথ্যা তথ্য, গুজব বা ক্লাবের নামে ভুয়া নোটিশ ছড়ানো যাবে না। কোনো নোটিশ শুধুমাত্র অফিশিয়াল নোটিশ বোর্ড বা অনুমোদিত গ্রুপ থেকেই বৈধ বলে গণ্য হবে।</span></li>
-        <li><i class="fas fa-scale-balanced"></i><span><strong>৬.১০ ন্যায্য বিচার:</strong> শাস্তি দেওয়ার আগে সংশ্লিষ্ট সদস্যকে নিজের বক্তব্য জানানোর সুযোগ দেওয়া হবে। সিদ্ধান্তে অসন্তুষ্ট হলে প্রধান উপদেষ্টার কাছে আপিল করা যাবে; তাঁর সিদ্ধান্তই চূড়ান্ত।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.১ বুলিং ও হয়রানি:</strong> র‍্যাগিং, বুলিং, সাইবার বুলিং, শারীরিক বা মানসিক নির্যাতন এবং ধর্ম, বর্ণ, লিঙ্গ বা পারিবারিক অবস্থা নিয়ে অবমাননা সম্পূর্ণ নিষিদ্ধ। গুরুতর হলে সরাসরি সদস্যপদ বাতিল হবে এবং অভিভাবক ও প্রধান শিক্ষককে জানানো হবে।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.২ নকল ও জালিয়াতি:</strong> কুইজ, অলিম্পিয়াড বা প্রতিযোগিতায় নকল করা, অন্যের প্রজেক্ট বা আইডিয়া নিজের নামে জমা দেওয়া এবং ফলাফলে কারচুপির চেষ্টা করা যাবে না। প্রমাণিত হলে ফলাফল বাতিল হবে এবং ভবিষ্যৎ প্রতিযোগিতা থেকে নিষিদ্ধ করা হবে।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৩ নিরাপত্তা:</strong> শিক্ষক বা দায়িত্বপ্রাপ্ত উপদেষ্টার তত্ত্বাবধান ছাড়া ল্যাবে কোনো রাসায়নিক, বৈদ্যুতিক, আগুন বা বিস্ফোরক-সংক্রান্ত পরীক্ষা করা নিষেধ। বিপজ্জনক পদার্থ বা যন্ত্র স্কুলে আনা যাবে না।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৪ মাদক ও অস্ত্র:</strong> ধূমপান, মাদকদ্রব্য, ধারালো বা ক্ষতিকর অস্ত্র সঙ্গে রাখা বা ক্লাবের কার্যক্রমে ব্যবহার করা সম্পূর্ণ নিষিদ্ধ। এমন ঘটনায় সরাসরি সদস্যপদ বাতিল করে অভিভাবককে জানানো হবে।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৫ ক্লাবের নাম ও অর্থ:</strong> কমিটির অনুমতি ছাড়া ক্লাবের নাম, লোগো বা ব্যানার ব্যবহার করা এবং ক্লাবের নামে চাঁদা বা অর্থ সংগ্রহ করা যাবে না।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৬ সম্পদ রক্ষা:</strong> ক্লাবের যন্ত্রপাতি, গ্যাজেট বা সম্পদ চুরি করা, ইচ্ছাকৃতভাবে নষ্ট করা বা নির্ধারিত সময়ে ফেরত না দিলে ক্ষতিপূরণ দিতে হবে এবং শাস্তিমূলক ব্যবস্থা নেওয়া হবে।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৭ ক্ষমতার অপব্যবহার:</strong> কমিটির কোনো সদস্য পদের অপব্যবহার করলে বা তহবিলে আর্থিক অনিয়ম করলে তাৎক্ষণিক পদ স্থগিত করে তদন্ত হবে। প্রমাণিত হলে পদ বাতিল করা হবে এবং আত্মসাৎকৃত অর্থ ফেরত দিতে হবে।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৮ গোপনীয়তা:</strong> কমিটির গোপন সিদ্ধান্ত বা কারো ব্যক্তিগত তথ্য ফাঁস করা এবং অনুমতি ছাড়া কারো ছবি বা ভিডিও ছড়ানো নিষিদ্ধ।</span></li>
+        <li><i class="fas fa-ban"></i><span><strong>১০.৯ গুজব ও ভুয়া তথ্য:</strong> মিথ্যা তথ্য, গুজব বা ক্লাবের নামে ভুয়া নোটিশ ছড়ানো যাবে না। কোনো নোটিশ শুধুমাত্র অফিশিয়াল নোটিশ বোর্ড বা অনুমোদিত গ্রুপ থেকেই বৈধ বলে গণ্য হবে।</span></li>
+        <li><i class="fas fa-scale-balanced"></i><span><strong>১০.১০ ন্যায্য বিচার:</strong> শাস্তি দেওয়ার আগে সংশ্লিষ্ট সদস্যকে নিজের বক্তব্য জানানোর সুযোগ দেওয়া হবে। সিদ্ধান্তে অসন্তুষ্ট হলে প্রধান উপদেষ্টার কাছে আপিল করা যাবে; তাঁর সিদ্ধান্তই চূড়ান্ত।</span></li>
       </ul>
 
       <div class="penalty">
@@ -188,18 +303,18 @@
           <div class="step"><b>৩য় অপরাধ</b><span>১ মাসের জন্য সাময়িক বহিষ্কার</span></div>
           <div class="step"><b>৪র্থ বা গুরুতর অপরাধ</b><span>স্থায়ীভাবে সদস্যপদ বাতিল</span></div>
         </div>
-        <small>বি.দ্র. ৬.১, ৬.৪ ও ৬.৭ এর মতো গুরুতর অপরাধে ধাপ অনুসরণ না করে সরাসরি সর্বোচ্চ শাস্তি দেওয়া যাবে।</small>
+        <small>বি.দ্র. ১০.১, ১০.৪ ও ১০.৭ এর মতো গুরুতর অপরাধে ধাপ অনুসরণ না করে সরাসরি সর্বোচ্চ শাস্তি দেওয়া যাবে।</small>
       </div>
     </div>
 
-    <!-- অধ্যায় ৭ -->
-    <div class="rule-card glass reveal">
+    <!-- অধ্যায় ১১ -->
+    <div class="rule-card glass reveal" id="c11">
       <div class="rule-head">
-        <div class="rule-ic"><i class="fas fa-edit"></i></div>
-        <h3>অধ্যায় ৭: নীতিমালা সংশোধন</h3>
+        <div class="rule-ic"><i class="fas fa-pen-to-square"></i></div>
+        <div><span class="rule-num">অধ্যায় ১১</span><h3>গঠনতন্ত্র সংশোধন ও পরিবর্তন</h3></div>
       </div>
       <ul class="rule-list">
-        <li><i class="fas fa-check-circle"></i><span><strong>৭.১:</strong> সময়ের প্রয়োজনে বা পরিস্থিতির সাপেক্ষে এই নীতিমালার কোনো ধারা পরিবর্তন, পরিবর্ধন বা সংশোধন করতে হলে কার্যনির্বাহী কমিটির সভায় প্রস্তাব উত্থাপন করতে হবে এবং প্রধান উপদেষ্টার অনুমতিক্রমে তা কার্যকর করা হবে।</span></li>
+        <li><i class="fas fa-check-circle"></i><span><strong>১১.১</strong> সময়ের পরিবর্তন বা বাস্তব প্রয়োজনের তাগিদে এই সংবিধানের যেকোনো ধারা বা উপধারা সংযোজন, পরিবর্তন বা সংশোধন করতে হলে কার্যনির্বাহী কমিটির সভায় প্রস্তাব উত্থাপন করতে হবে এবং প্রধান উপদেষ্টামণ্ডলী তথা প্রধান শিক্ষকের চূড়ান্ত অনুমতিক্রমে তা কার্যকর করা হবে।</span></li>
       </ul>
     </div>
 

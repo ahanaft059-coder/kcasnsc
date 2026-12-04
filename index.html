@@ -30,27 +30,10 @@
     .avatar { width: 108px; height: 108px; margin: 0; font-size: 36px; overflow: visible; border: 4px solid var(--card-solid); }
     .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .avatar::after { inset: -9px; }
-    .cam { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--card-solid); color: var(--primary); border: 1px solid var(--border); display: grid; place-items: center; cursor: pointer; font-size: 13px; box-shadow: var(--shadow); transition: all .25s; z-index: 3; }
-    .cam:hover { background: var(--primary); color: #fff; transform: scale(1.12); }
-    .cam.rm { right: auto; left: -2px; color: var(--accent); }
-    .cam.rm:hover { background: var(--accent); }
     .member h4 { font-size: 17px; }
     .member.lead { border-color: var(--primary); box-shadow: 0 20px 50px var(--glow); }
     .member.lead .role { background: var(--grad); color: #fff; }
 
-    /* ===== Admin bar + login modal ===== */
-    .admin-bar { display: flex; justify-content: center; gap: 10px; margin: -18px 0 26px; flex-wrap: wrap; }
-    .admin-pill { font-size: 12px; font-weight: 800; color: var(--ok); display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); }
-    .modal { position: fixed; inset: 0; z-index: 2000; display: none; place-items: center; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); padding: 16px; }
-    .modal.open { display: grid; }
-    .modal-box { width: 100%; max-width: 380px; padding: 26px; }
-    .modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
-    .modal-box h3 i { color: var(--primary); }
-    .modal-box .field { margin-bottom: 12px; }
-    .modal-box .row { display: flex; gap: 10px; margin-top: 6px; }
-    .modal-box .row .btn { flex: 1; }
-    .modal-box input[type=password] { width: 100%; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--text); background: var(--card-solid); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; outline: none; }
-    .modal-err { color: var(--accent); font-size: 12.5px; font-weight: 700; min-height: 18px; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -182,7 +165,6 @@
         <h2>Club <span class="grad-text">Committee</span></h2>
         <p>Meet our dedicated executive leaders and coordinators</p>
       </div>
-      <div class="admin-bar" id="adminBar"></div>
       <div class="committee" id="committeeGrid"></div>
     </section>
 
@@ -256,56 +238,6 @@
     </div>
     <div class="foot-bottom">&copy; 2026 Karotoya Collectorate Adarsha Siksha Niketan Science Club. All rights reserved.</div>
   </footer>
-
-  <!-- ADMIN LOGIN -->
-  <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()">
-    <div class="modal-box glass">
-      <h3><i class="fas fa-user-shield"></i> Admin Login</h3>
-      <div class="field"><label>Email</label><input type="text" id="admEmail" autocomplete="username"></div>
-      <div class="field"><label>Password</label><input type="password" id="admPass" autocomplete="current-password"></div>
-      <div class="modal-err" id="admErr"></div>
-      <div class="row">
-        <button class="btn btn-ghost" onclick="closeLogin()">Cancel</button>
-        <button class="btn btn-primary" onclick="doLogin()">Login</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module">
-    /* ====== FIREBASE SETUP: paste your own config here (see steps) ====== */
-    const FIREBASE_CONFIG = {
-      apiKey: "PASTE_API_KEY",
-      authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-      projectId: "PASTE_PROJECT_ID",
-      appId: "PASTE_APP_ID"
-    };
-    /* ==================================================================== */
-    const ENABLED = !String(FIREBASE_CONFIG.apiKey).startsWith("PASTE");
-    window.CLOUD = { enabled: false };
-    if (ENABLED) {
-      try {
-        const V = "https://www.gstatic.com/firebasejs/10.12.2/";
-        const { initializeApp } = await import(V + "firebase-app.js");
-        const fs = await import(V + "firebase-firestore.js");
-        const au = await import(V + "firebase-auth.js");
-        const app = initializeApp(FIREBASE_CONFIG);
-        const db = fs.getFirestore(app);
-        const auth = au.getAuth(app);
-        window.CLOUD = {
-          enabled: true,
-          async loadAll() {
-            const snap = await fs.getDocs(fs.collection(db, "committeePhotos"));
-            const out = {}; snap.forEach(d => { out[d.id] = d.data().img; }); return out;
-          },
-          save: (key, img) => fs.setDoc(fs.doc(db, "committeePhotos", key), { img: img }),
-          remove: (key) => fs.deleteDoc(fs.doc(db, "committeePhotos", key)),
-          login: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
-          logout: () => au.signOut(auth),
-          onAuth: (cb) => au.onAuthStateChanged(auth, cb)
-        };
-      } catch (err) { console.error("Firebase failed", err); window.CLOUD = { enabled: false }; }
-    }
-  </script>
 
   <script src="app.js"></script>
   <script>
@@ -392,100 +324,17 @@
       document.getElementById('tickerMove').innerHTML = items + items;
     }
 
-    /* ===== Committee with shared photos (Firebase) ===== */
-    var PHOTOS = {};
-    var IS_ADMIN = false;
-    function cloudOn() { return window.CLOUD && window.CLOUD.enabled; }
-    function keyOf(m) { return m.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
-
-    function memberPhoto(i) {
-      var m = CLUB.committee[i];
-      if (PHOTOS[keyOf(m)]) return PHOTOS[keyOf(m)];
-      var saved = '';
-      if (!cloudOn()) { try { saved = localStorage.getItem('kcasn_photo_' + i) || ''; } catch (e) {} }
-      return saved || m.photo || '';
-    }
-
-    function canEdit() { return cloudOn() ? IS_ADMIN : true; }
-
-    function renderAdminBar() {
-      var bar = document.getElementById('adminBar');
-      if (!cloudOn()) { bar.innerHTML = ''; return; }
-      bar.innerHTML = IS_ADMIN
-        ? '<span class="admin-pill"><i class="fas fa-shield-halved"></i> Admin mode</span><button class="btn btn-ghost btn-sm" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Logout</button>'
-        : '<button class="btn btn-ghost btn-sm" onclick="openLogin()"><i class="fas fa-lock"></i> Admin login</button>';
-    }
-
+    /* ===== Committee ===== */
     function renderCommittee() {
       document.getElementById('committeeGrid').innerHTML = CLUB.committee.map(function (m, i) {
-        var p = memberPhoto(i), edit = canEdit();
         var icon = "<i class='fas fa-" + m.icon + "'></i>";
-        var avatar = p ? '<img src="' + esc(p) + '" alt="' + esc(m.name) + '" onerror="this.outerHTML=this.parentNode.dataset.icon" ' + '>' : icon;
+        var avatar = m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" onerror="this.outerHTML=this.parentNode.dataset.icon">' : icon;
         return '<div class="member glass reveal in' + (i === 0 ? ' lead' : '') + '">' +
           '<div class="member-banner"></div>' +
-          '<div class="avatar-wrap"><div class="avatar" data-icon="' + esc(icon) + '">' + avatar + '</div>' +
-            (edit ? '<label class="cam" title="Add / change photo"><i class="fas fa-camera"></i>' +
-            '<input type="file" accept="image/*" hidden onchange="uploadPhoto(' + i + ', this)"></label>' : '') +
-            (edit && p ? '<button class="cam rm" title="Remove photo" onclick="removePhoto(' + i + ')"><i class="fas fa-xmark"></i></button>' : '') +
-          '</div>' +
+          '<div class="avatar-wrap"><div class="avatar" data-icon="' + esc(icon) + '">' + avatar + '</div></div>' +
           '<h4>' + esc(m.name) + '</h4><span class="role">' + esc(m.role) + '</span><p>' + esc(m.desc) + '</p></div>';
       }).join('');
-      renderAdminBar();
     }
-
-    function initCloud() {
-      renderCommittee();
-      if (!cloudOn()) return;
-      CLOUD.loadAll().then(function (all) { PHOTOS = all; renderCommittee(); })
-        .catch(function () { if (window.showToast) showToast('Could not load photos'); });
-      CLOUD.onAuth(function (u) { IS_ADMIN = !!u; renderCommittee(); });
-    }
-
-    function uploadPhoto(i, input) {
-      var f = input.files && input.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function () {
-        var img = new Image();
-        img.onload = function () {
-          var s = 320, c = document.createElement('canvas');
-          c.width = c.height = s;
-          var side = Math.min(img.width, img.height);
-          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, s, s);
-          var data = c.toDataURL('image/jpeg', 0.8), key = keyOf(CLUB.committee[i]);
-          if (cloudOn()) {
-            CLOUD.save(key, data).then(function () {
-              PHOTOS[key] = data; renderCommittee(); showToast('Photo saved for everyone!');
-            }).catch(function () { showToast('Save failed. Are you logged in as admin?'); });
-          } else {
-            try { localStorage.setItem('kcasn_photo_' + i, data); showToast('Saved on this device only'); } catch (e) { showToast('Could not save photo'); }
-            renderCommittee();
-          }
-        };
-        img.src = r.result;
-      };
-      r.readAsDataURL(f);
-    }
-
-    function removePhoto(i) {
-      var key = keyOf(CLUB.committee[i]);
-      if (cloudOn()) {
-        CLOUD.remove(key).then(function () { delete PHOTOS[key]; renderCommittee(); })
-          .catch(function () { showToast('Remove failed'); });
-      } else {
-        try { localStorage.removeItem('kcasn_photo_' + i); } catch (e) {}
-        renderCommittee();
-      }
-    }
-
-    function openLogin() { document.getElementById('admErr').textContent = ''; document.getElementById('loginModal').classList.add('open'); }
-    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-    function doLogin() {
-      var e = document.getElementById('admEmail').value.trim(), p = document.getElementById('admPass').value;
-      CLOUD.login(e, p).then(function () { closeLogin(); document.getElementById('admPass').value = ''; showToast('Welcome, admin!'); })
-        .catch(function () { document.getElementById('admErr').textContent = 'Wrong email or password.'; });
-    }
-    function doLogout() { CLOUD.logout().then(function () { showToast('Logged out'); }); }
 
     /* ===== Biggan Bhaiya preview ===== */
     function toggleBV() {
@@ -545,7 +394,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       renderStats();
       renderNotices();
-      initCloud();
+      renderCommittee();
       renderEvents();
       renderCalendar();
     });

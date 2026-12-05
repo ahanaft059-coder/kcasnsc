@@ -49,6 +49,39 @@
     .more { text-align: center; margin: 34px 0 70px; }
     .none { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 20px; font-family: 'Hind Siliguri', sans-serif; font-size: 15px; }
     @media (max-width: 600px) { .mcard { padding: 18px; } }
+
+    /* ===== Stars + profile popup ===== */
+    .mcard { cursor: pointer; }
+    .mcard:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .stars-row { display: flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 14px; }
+    .stars-row i { color: var(--border); }
+    .stars-row i.on { color: var(--warn); filter: drop-shadow(0 0 6px rgba(251,191,36,.5)); }
+    .stars-row small { margin-left: 6px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .5px; }
+    .view-hint { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--primary); display: inline-flex; gap: 6px; align-items: center; opacity: .85; }
+    .modal { position: fixed; inset: 0; z-index: 2000; display: none; place-items: center; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; }
+    .modal.open { display: grid; animation: fadeIn .25s ease; }
+    @keyframes fadeIn { from { opacity: 0; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+    .pbox { width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto; position: relative; padding: 0 0 24px; animation: popIn .35s cubic-bezier(.16, 1, .3, 1); background: var(--card-solid); }
+    .pclose { position: absolute; top: 14px; right: 14px; z-index: 3; }
+    .pbanner { height: 100px; background: var(--grad); position: relative; }
+    .pbanner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 55%); }
+    .pavatar { width: 112px; height: 112px; margin: -56px auto 12px; border-radius: 50%; border: 4px solid var(--card-solid); background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 34px; font-weight: 800; overflow: hidden; position: relative; box-shadow: 0 10px 28px var(--glow); }
+    .pavatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pname { text-align: center; padding: 0 20px; }
+    .pname h3 { font-size: 21px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+    .pname .mrole { margin-top: 8px; }
+    .pstars { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 16px 20px 4px; padding: 14px; border-radius: 16px; background: rgba(127,127,127,.07); }
+    .pstars .stars-row { margin: 0; font-size: 26px; gap: 8px; }
+    .pstars span { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 20px 0; }
+    .pgrid div, .pfull { background: rgba(127,127,127,.07); border-radius: 12px; padding: 10px 12px; }
+    .pgrid small, .pfull small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .pgrid strong { font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+    .pgrid strong.na, .pfull p.na { color: var(--muted); font-weight: 600; opacity: .7; }
+    .pgrid .roll strong { color: var(--primary); }
+    .pfull { margin: 10px 20px 0; }
+    .pfull p { font-size: 13.5px; font-weight: 500; line-height: 1.65; }
   </style>
 </head>
 <body>
@@ -112,12 +145,29 @@
     <div class="foot-bottom" style="border-top:0;padding-top:0">&copy; 2026 Karotoya Collectorate Adarsha Siksha Niketan Science Club. All rights reserved.</div>
   </footer>
 
+  <!-- PROFILE POPUP -->
+  <div class="modal" id="profileModal" onclick="if(event.target===this)closeProfile()">
+    <div class="pbox glass" role="dialog" aria-modal="true" aria-labelledby="pName">
+      <button class="icon-btn pclose" onclick="closeProfile()" aria-label="Close"><i class="fas fa-xmark"></i></button>
+      <div class="pbanner"></div>
+      <div class="pavatar" id="pAvatar"></div>
+      <div class="pname"><h3 id="pName"></h3><span class="mrole" id="pRole"></span></div>
+      <div class="pstars"><div class="stars-row" id="pStars"></div><span>Star Rating</span></div>
+      <div class="pgrid" id="pGrid"></div>
+      <div id="pExtra"></div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script>
     /* ===== EDIT MEMBERS HERE (replace "—" with real class / section / roll) =====
        PHOTOS: put the photo on GitHub as  images/members/<clubRoll>.jpg  (example: images/members/110.jpg)
        No photo yet? The initials are shown automatically.
-       Committee members use the same photo as the home page (the "photo" field). */
+       Committee members use the same photo as the home page (the "photo" field).
+
+       STARS: change them in the STARS box right below (no need to touch member lines)
+       OPTIONAL BIODATA (add to any member, shown in the popup):
+         bio: "short about me", subject: "Physics", joined: "2026-09-14", achievements: "Quiz winner 2026"  */
     var membersList = [
       /* Committee */
       { clubRoll: "101", name: "Abdullah Al Saud", class: "—", section: "—", classRoll: "—", role: "President", photo: "images/saud.jpg" },
@@ -167,6 +217,17 @@
     ];
     /* =========================================================================== */
 
+    /* ===== STARS (0 to 3) — change stars here =====
+       Format:  "clubRoll": number
+       Example: "110": 2, "101": 3
+       Anyone not listed gets DEFAULT_STARS (0). */
+    var DEFAULT_STARS = 0;
+    var STARS = {
+      // "101": 3,
+      // "110": 2,
+    };
+    /* =============================================== */
+
     var PAGE = 24;
     var shown = PAGE;
     var current = membersList;
@@ -190,9 +251,17 @@
       });
     })();
 
+    function starsOf(m) { return (m.clubRoll in STARS) ? STARS[m.clubRoll] : DEFAULT_STARS; }
+    function starNum(n) { n = parseInt(n, 10); return isNaN(n) ? 0 : Math.max(0, Math.min(3, n)); }
+    function starsHtml(n) {
+      n = starNum(n); var h = '';
+      for (var i = 1; i <= 3; i++) h += '<i class="fa' + (i <= n ? 's' : 'r') + ' fa-star' + (i <= n ? ' on' : '') + '"></i>';
+      return h;
+    }
+
     function card(m) {
       var ini = initials(m.name);
-      return '<div class="mcard glass' + (isCommittee(m) ? ' lead' : '') + '">' +
+      return '<div class="mcard glass' + (isCommittee(m) ? ' lead' : '') + '" tabindex="0" role="button" aria-label="View profile of ' + esc(m.name) + '" data-roll="' + esc(m.clubRoll) + '">' +
         '<div class="mhead"><div class="mavatar" data-i="' + esc(ini) + '">' +
           '<img src="' + esc(photoOf(m)) + '" alt="' + esc(m.name) + '" loading="lazy" onerror="this.parentNode.textContent=this.parentNode.dataset.i"></div>' +
         '<div class="minfo"><h3>' + esc(m.name) + '</h3><span class="mrole">' + esc(m.role) + '</span></div></div>' +
@@ -201,7 +270,9 @@
           '<div><small>Class</small>' + val(m.class) + '</div>' +
           '<div><small>Section</small>' + val(m.section) + '</div>' +
           '<div><small>Class Roll</small>' + val(m.classRoll) + '</div>' +
-        '</div></div>';
+        '</div>' +
+        '<div class="stars-row">' + starsHtml(starsOf(m)) + '<small>' + starNum(starsOf(m)) + '/3</small><span class="view-hint"><i class="fas fa-id-card"></i> Profile</span></div>' +
+        '</div>';
     }
 
     function render() {
@@ -253,6 +324,52 @@
       filter();
     });
     document.getElementById('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
+    /* ===== Profile popup ===== */
+    var lastFocus = null;
+    function row(label, v, cls) { return '<div' + (cls ? ' class="' + cls + '"' : '') + '><small>' + label + '</small>' + val(v) + '</div>'; }
+    function full(label, v) {
+      var ok = v && v !== NA;
+      return '<div class="pfull"><small>' + label + '</small><p' + (ok ? '' : ' class="na"') + '>' + (ok ? esc(v) : 'Not set') + '</p></div>';
+    }
+    function niceDate(d) {
+      if (!d || d === NA) return NA;
+      var p = String(d).split('-'); if (p.length !== 3) return d;
+      var M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return M[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+    }
+    function openProfile(roll) {
+      var m = membersList.filter(function (x) { return String(x.clubRoll) === String(roll); })[0];
+      if (!m) return;
+      lastFocus = document.activeElement;
+      var av = document.getElementById('pAvatar');
+      av.setAttribute('data-i', initials(m.name));
+      av.innerHTML = '<img src="' + esc(photoOf(m)) + '" alt="' + esc(m.name) + '" onerror="this.parentNode.textContent=this.parentNode.dataset.i">';
+      document.getElementById('pName').textContent = m.name;
+      document.getElementById('pRole').textContent = m.role;
+      document.getElementById('pStars').innerHTML = starsHtml(starsOf(m));
+      document.getElementById('pGrid').innerHTML =
+        row('Club Roll', '#' + m.clubRoll, 'roll') + row('Class', m.class) + row('Section', m.section) + row('Class Roll', m.classRoll) +
+        row('Favourite Subject', m.subject) + row('Joined Club', niceDate(m.joined));
+      document.getElementById('pExtra').innerHTML = full('About', m.bio) + full('Achievements', m.achievements);
+      var modal = document.getElementById('profileModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.pclose').focus();
+    }
+    function closeProfile() {
+      document.getElementById('profileModal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.getElementById('membersContainer').addEventListener('click', function (e) {
+      var c = e.target.closest('.mcard'); if (c) openProfile(c.getAttribute('data-roll'));
+    });
+    document.getElementById('membersContainer').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var c = e.target.closest('.mcard'); if (c) { e.preventDefault(); openProfile(c.getAttribute('data-roll')); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProfile(); });
+
     render();
   </script>
 </body>
